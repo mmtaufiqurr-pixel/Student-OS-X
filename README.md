@@ -49,7 +49,7 @@ flowchart TB
 
 ```bash
 # 1. Clone and enter repository
-git clone https://github.com/<your-username>/student-os-x.git
+git clone https://github.com/mmtaufiqurr-pixel/Student-OS-X.git
 cd student-os-x
 
 # 2. Create virtual environment & install
