@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "student-os-x"
+version = "5.0.0"
+description = "Student OS X — Ultra Ultimate Edition: Autonomous Personal Intelligence, Opportunity, Academic & Technical Mastery HQ"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Student OS X Contributors"}
+]
+keywords = [
+    "student-intelligence",
+    "scholarship-tracker",
+    "academic-mastery",
+    "spaced-repetition",
+    "personal-knowledge-base",
+    "offline-first",
+    "fastapi",
+    "sqlite"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+]
+dependencies = [
+    "fastapi>=0.92.0,<1.0.0",
+    "uvicorn>=0.17.6",
+    "pydantic>=1.10.4,<3.0.0",
+    "PyYAML>=6.0",
+    "rich>=13.0.0",
+    "httpx>=0.23.3",
+    "cryptography>=38.0.0",
+    "Jinja2>=3.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "ruff>=0.4.0",
+]
+google = [
+    "google-api-python-client>=2.100.0",
+    "google-auth-oauthlib>=1.1.0",
+]
+
+[project.scripts]
+studentosx = "student_os_x.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+student_os_x = ["db/*.sql", "web/static/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

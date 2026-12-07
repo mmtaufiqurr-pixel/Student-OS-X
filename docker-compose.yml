@@ -1,0 +1,14 @@
+services:
+  student-os-x:
+    build: .
+    container_name: student-os-x-hq
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      - STUDENT_OS_X_TIMEZONE=Asia/Dhaka
+      - STUDENT_OS_X_LLM_PROVIDER=offline
+      - STUDENT_OS_X_RAM_GB=8
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+    restart: unless-stopped
